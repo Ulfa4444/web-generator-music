@@ -15,8 +15,8 @@ const SITE_CONFIG = {
     instagram: "https://instagram.com/xsaai5dx"
   },
   supabase: {
-    url: "https://YOUR_PROJECT.supabase.co",
-    anonKey: "YOUR_SUPABASE_ANON_KEY",
+    url: "https://gzrnoramamzgnofjnpfl.supabase.co",
+    anonKey: "sb_secret_QmWlnrEQGmzXXY_kNpkeUA_Z5nW7akW",
     bucketName: "rendered-videos",
     autoDeleteMinutes: 2,
     maxUploadMB: 50 // batas file Supabase free plan; file lebih besar tidak diupload (tetap bisa diunduh lokal)
