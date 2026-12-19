@@ -4,7 +4,7 @@
 */
 const SITE_CONFIG = {
   brandName: "xsaai5dx music",
-  maintenanceMode: false, // Ubah ke true untuk mengunci web & tampilkan halaman perawatan
+  maintenanceMode: true, // Ubah ke true untuk mengunci web & tampilkan halaman perawatan
   maintenanceTitle: "Sistem Sedang Dalam Perawatan",
   maintenanceMessage: "Kami sedang melakukan peningkatan sistem. Silakan kembali beberapa saat lagi.",
   socials: {
