@@ -16,7 +16,7 @@ const SITE_CONFIG = {
   },
   supabase: {
     url: "https://gzrnoramamzgnofjnpfl.supabase.co",
-    anonKey: "sb_secret_QmWlnrEQGmzXXY_kNpkeUA_Z5nW7akW",
+    anonKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imd6cm5vcmFtYW16Z25vZmpucGZsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc2MjY1OTAsImV4cCI6MjExMzIwMjU5MH0.nhPQbr0sdRLuu-R24xSt2fqutIhXx1rmVsQdaVj8jaE",
     bucketName: "rendered-videos",
     autoDeleteMinutes: 2,
     maxUploadMB: 50 // batas file Supabase free plan; file lebih besar tidak diupload (tetap bisa diunduh lokal)
