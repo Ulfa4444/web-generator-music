@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0b0c">
+  <title>xsaai5dx music</title>
+  <meta name="description" content="Generator video template pemutar musik. Upload lagu, pilih template, ekspor video.">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="maintenance" class="maintenance" hidden>
+    <div class="maintenance-card">
+      <p class="eyebrow" id="mt-brand"></p>
+      <h1 id="mt-title"></h1>
+      <p id="mt-msg"></p>
+    </div>
+  </div>
+
+  <div id="app" class="app" hidden>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span id="brand-name" class="brand-name"></span>
+      </div>
+      <nav id="socials" class="socials" aria-label="Sosial media"></nav>
+    </header>
+
+    <main class="layout">
+      <!-- Kolom kiri: preview + transport -->
+      <section class="stage" aria-label="Pratinjau">
+        <div class="stage-inner">
+          <div id="viewport" class="viewport">
+            <canvas id="preview" aria-label="Pratinjau template"></canvas>
+          </div>
+
+          <div class="transport glass">
+            <div class="t-row">
+              <button class="icon-btn" id="btn-back" type="button" aria-label="Mundur 10 detik"></button>
+              <button class="icon-btn lg" id="btn-play" type="button" aria-label="Putar"></button>
+              <button class="icon-btn" id="btn-fwd" type="button" aria-label="Maju 10 detik"></button>
+            </div>
+            <div class="t-seek">
+              <span id="t-cur" class="t-time">0:00</span>
+              <input id="seek" class="range" type="range" min="0" max="1000" value="0" step="1" aria-label="Posisi lagu" disabled>
+              <span id="t-dur" class="t-time">0:00</span>
+            </div>
+            <div class="t-vol">
+              <span id="ic-vol-low" class="vol-ic"></span>
+              <input id="volume" class="range" type="range" min="0" max="100" value="70" aria-label="Volume">
+              <span id="ic-vol-high" class="vol-ic"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Kolom kanan: editor dan export -->
+      <aside class="panel" aria-label="Editor">
+        <nav class="tabs" id="tabs" role="tablist">
+          <button role="tab" data-tab="template" class="on" type="button">Template</button>
+          <button role="tab" data-tab="edit" type="button">Edit</button>
+          <button role="tab" data-tab="audio" type="button">Audio</button>
+          <button role="tab" data-tab="export" type="button">Export</button>
+        </nav>
+
+        <div class="sections">
+          <section class="sec on" data-sec="template">
+            <h2 class="sec-title">Template</h2>
+            <div id="tpl-grid" class="tpl-grid"></div>
+          </section>
+
+          <section class="sec" data-sec="edit">
+            <h2 class="sec-title">Teks dan gambar</h2>
+
+            <label class="field" data-field="title">
+              <span>Judul lagu</span>
+              <input id="f-title" type="text" autocomplete="off" placeholder="Judul lagu">
+            </label>
+            <label class="field" data-field="artist">
+              <span>Nama artis</span>
+              <input id="f-artist" type="text" autocomplete="off" placeholder="Nama artis">
+            </label>
+            <label class="field" data-field="album">
+              <span>Nama album</span>
+              <input id="f-album" type="text" autocomplete="off" placeholder="Nama album">
+            </label>
+            <label class="field" data-field="device">
+              <span>Nama perangkat</span>
+              <input id="f-device" type="text" autocomplete="off" placeholder="iPhone">
+            </label>
+
+            <label class="field" data-field="tabLabel">
+              <span>Jam / label tab</span>
+              <input id="f-tablabel" type="text" autocomplete="off" placeholder="Otomatis (jam perangkat)">
+            </label>
+            <label class="field" data-field="header">
+              <span>Label header</span>
+              <input id="f-header" type="text" autocomplete="off" placeholder="xsaai5dx music">
+            </label>
+            <label class="field" data-field="queue">
+              <span>Baris antrean (pisahkan dengan |)</span>
+              <input id="f-queue" type="text" autocomplete="off" placeholder="Baris 1 | Baris aktif | Baris 3">
+            </label>
+            <label class="field" data-field="tag">
+              <span>Teks badge</span>
+              <input id="f-tag" type="text" autocomplete="off" maxlength="14" placeholder="New">
+            </label>
+
+            <label class="field" data-field="lyric">
+              <span>Lirik / kutipan (pisahkan baris dengan |)</span>
+              <input id="f-lyric" type="text" autocomplete="off" placeholder="It's you and I | in the thick of it">
+            </label>
+            <label class="field" data-field="status">
+              <span>Teks status di bawah kartu</span>
+              <input id="f-status" type="text" autocomplete="off" placeholder="Dibagikan kepada teman · 42 detik">
+            </label>
+
+            <div class="toggles">
+              <label class="switch" data-field="explicit"><input id="f-explicit" type="checkbox"><i></i><span>Badge Explicit</span></label>
+              <label class="switch" data-field="badge"><input id="f-badge" type="checkbox"><i></i><span>Badge AirPlay di art</span></label>
+              <label class="switch" data-field="tagOn"><input id="f-tagon" type="checkbox" checked><i></i><span>Tampilkan badge</span></label>
+              <label class="switch" data-field="fav"><input id="f-fav" type="checkbox"><i></i><span>Favorit (bintang)</span></label>
+            </div>
+
+            <div class="field" data-field="art">
+              <span>Foto album</span>
+              <div class="file-row">
+                <label class="btn ghost" for="f-art">Pilih gambar</label>
+                <input id="f-art" type="file" accept="image/*" hidden>
+                <button id="art-clear" class="btn text" type="button" hidden>Hapus</button>
+                <span id="art-name" class="file-name">Belum ada gambar</span>
+              </div>
+            </div>
+
+            <div class="field" data-field="avatar">
+              <span>Foto profil (avatar bulat)</span>
+              <div class="file-row">
+                <label class="btn ghost" for="f-avatar">Pilih foto</label>
+                <input id="f-avatar" type="file" accept="image/*" hidden>
+                <button id="avatar-clear" class="btn text" type="button" hidden>Hapus</button>
+                <span id="avatar-name" class="file-name">Belum ada foto</span>
+              </div>
+            </div>
+
+            <div class="field">
+              <span>Latar belakang kanvas</span>
+              <div class="seg" id="bg-mode">
+                <button type="button" data-v="blur" class="on">Blur album</button>
+                <button type="button" data-v="image">Gambar</button>
+                <button type="button" data-v="solid">Solid</button>
+              </div>
+              <div id="bg-image-row" class="file-row sub" hidden>
+                <label class="btn ghost" for="f-bg">Pilih gambar latar</label>
+                <input id="f-bg" type="file" accept="image/*" hidden>
+                <span id="bg-name" class="file-name">Belum ada gambar</span>
+              </div>
+              <div id="bg-solid-row" class="file-row sub" hidden>
+                <input id="f-bgcolor" class="color" type="color" value="#0b0b0c" aria-label="Warna latar">
+                <span class="file-name" id="bgcolor-val">#0b0b0c</span>
+              </div>
+            </div>
+
+            <div class="field" id="blur-field">
+              <div class="range-head"><span>Blur latar</span><output id="blur-val">18px</output></div>
+              <input id="f-blur" class="range" type="range" min="0" max="40" step="1" value="18" aria-label="Blur latar">
+              <small class="hint">0px tajam, 40px bokeh tebal. Berlaku di preview dan hasil export.</small>
+            </div>
+
+            <div class="field">
+              <div class="range-head"><span>Reaksi bass</span><output id="pulse-val">40%</output></div>
+              <input id="f-pulse" class="range" type="range" min="0" max="100" step="1" value="40" aria-label="Reaksi bass">
+              <small class="hint">Mengatur denyut kartu dan kepekaan indikator bar yang mengikuti musik. 0% mematikan semuanya.</small>
+            </div>
+          </section>
+
+          <section class="sec" data-sec="audio">
+            <h2 class="sec-title">Audio</h2>
+            <label class="drop" id="drop" for="f-audio">
+              <input id="f-audio" type="file" accept="audio/*,.mp3,.wav,.m4a,.flac,.ogg,.aac,.opus" hidden>
+              <strong id="drop-title">Pilih file musik</strong>
+              <span id="drop-sub">MP3, WAV, M4A, FLAC, OGG, AAC. Atau seret file ke sini.</span>
+            </label>
+            <dl class="meta" id="audio-meta" hidden>
+              <div><dt>File</dt><dd id="m-name"></dd></div>
+              <div><dt>Durasi</dt><dd id="m-dur"></dd></div>
+              <div><dt>Ukuran</dt><dd id="m-size"></dd></div>
+            </dl>
+            <p id="audio-err" class="err" hidden></p>
+          </section>
+
+          <section class="sec" data-sec="export">
+            <h2 class="sec-title">Export video</h2>
+
+            <div class="field">
+              <span>Resolusi</span>
+              <div class="seg" id="res-seg">
+                <button type="button" data-v="720p">720p</button>
+                <button type="button" data-v="1080p" class="on">1080p</button>
+                <button type="button" data-v="2k">2K</button>
+                <button type="button" data-v="4k">4K</button>
+              </div>
+              <small id="res-hint" class="hint"></small>
+            </div>
+
+            <div class="field">
+              <span>Frame rate</span>
+              <div class="seg" id="fps-seg">
+                <button type="button" data-v="24">24 FPS</button>
+                <button type="button" data-v="30" class="on">30 FPS</button>
+                <button type="button" data-v="60">60 FPS</button>
+              </div>
+            </div>
+
+            <dl class="meta" id="exp-info"></dl>
+
+            <button id="btn-export" class="btn primary block" type="button" disabled>Render video</button>
+            <button id="btn-cancel" class="btn ghost block" type="button" hidden>Batalkan</button>
+
+            <div id="progress" class="progress" hidden>
+              <div class="progress-bar" role="progressbar" aria-valuemin="1" aria-valuemax="100" aria-valuenow="1" id="progress-track"><i id="progress-fill"></i></div>
+              <div class="progress-meta"><span id="progress-label">Menyiapkan</span><span id="progress-pct">1%</span></div>
+              <div class="progress-prev"><canvas id="progress-preview" width="90" height="160" aria-hidden="true"></canvas><p id="progress-detail" class="hint" role="status"></p></div>
+              <p class="hint" id="progress-hint">Render berjalan di balik layar, frame demi frame, jadi tidak perlu menonton preview. Tab boleh dipindah, tetapi jangan ditutup.</p>
+            </div>
+
+            <div id="result" class="result" hidden>
+              <video id="result-video" controls playsinline></video>
+              <div class="result-actions">
+                <a id="btn-download" class="btn primary block" download>Unduh video</a>
+              </div>
+              <div id="cloud" class="cloud" hidden>
+                <div class="cloud-row"><span>Link sementara</span><span id="cloud-timer" class="mono"></span></div>
+                <div class="cloud-link">
+                  <input id="cloud-url" type="text" readonly>
+                  <button id="cloud-copy" class="btn ghost" type="button">Salin</button>
+                </div>
+                <small class="hint" id="cloud-note"></small>
+              </div>
+              <p id="export-err" class="err" hidden></p>
+            </div>
+            <p id="export-err2" class="err" hidden></p>
+            <p id="export-note" class="hint" role="status" hidden></p>
+          </section>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="config.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
